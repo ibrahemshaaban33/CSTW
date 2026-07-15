@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Work+Sans:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@100..900&amp;family=Space+Grotesk:wght@100..900&amp;family=Work+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "secondary-fixed-dim": "#e9c349",
+                            "surface-container-low": "#1a1c1e",
+                            "on-tertiary-container": "#76889d",
+                            "outline-variant": "#43474e",
+                            "secondary": "#e9c349",
+                            "outline": "#8e9198",
+                            "on-secondary-fixed-variant": "#574500",
+                            "tertiary-container": "#0d2031",
+                            "surface-bright": "#38393c",
+                            "primary": "#afc8f0",
+                            "tertiary-fixed": "#d1e4fb",
+                            "on-primary-fixed-variant": "#2f486a",
+                            "surface-container-highest": "#343537",
+                            "on-primary-container": "#6f88ad",
+                            "on-surface": "#e3e2e5",
+                            "secondary-fixed": "#ffe088",
+                            "inverse-on-surface": "#2f3033",
+                            "on-tertiary-fixed-variant": "#36485b",
+                            "surface-tint": "#afc8f0",
+                            "tertiary": "#b5c8df",
+                            "tertiary-fixed-dim": "#b5c8df",
+                            "on-secondary-container": "#342800",
+                            "on-background": "#e3e2e5",
+                            "secondary-container": "#af8d11",
+                            "inverse-primary": "#476083",
+                            "surface-dim": "#121316",
+                            "surface-variant": "#343537",
+                            "on-primary": "#163152",
+                            "on-secondary-fixed": "#241a00",
+                            "on-tertiary": "#203243",
+                            "surface-container-high": "#292a2c",
+                            "primary-container": "#001f3f",
+                            "surface-container-lowest": "#0d0e11",
+                            "primary-fixed-dim": "#afc8f0",
+                            "error": "#ffb4ab",
+                            "on-primary-fixed": "#001c3a",
+                            "on-secondary": "#3c2f00",
+                            "inverse-surface": "#e3e2e5",
+                            "on-tertiary-fixed": "#091d2e",
+                            "surface": "#121316",
+                            "on-error": "#690005",
+                            "on-error-container": "#ffdad6",
+                            "surface-container": "#1f2022",
+                            "background": "#121316",
+                            "on-surface-variant": "#c4c6cf",
+                            "error-container": "#93000a",
+                            "primary-fixed": "#d4e3ff"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                        },
+                        "spacing": {
+                            "gutter": "24px",
+                            "unit": "4px",
+                            "container-max": "1440px",
+                            "margin": "32px"
+                        },
+                        "fontFamily": {
+                            "headline-sm": ["Libre Caslon Text"],
+                            "body-md": ["Work Sans"],
+                            "body-lg": ["Work Sans"],
+                            "headline-md": ["Libre Caslon Text"],
+                            "label-md": ["Space Grotesk"],
+                            "headline-lg": ["Libre Caslon Text"],
+                            "headline-lg-mobile": ["Libre Caslon Text"]
+                        }
+                    }
+                }
+            }
+        } catch (_e) {}
+    </script>
+<style>
+        .metal-border {
+            border: 2px solid #e9c349;
+            box-shadow: 0 0 15px rgba(233, 195, 73, 0.2);
+        }
+        .engraved-button {
+            background: linear-gradient(135deg, #af8d11 0%, #e9c349 50%, #af8d11 100%);
+            color: #342800;
+            border: 1px solid #574500;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .engraved-button:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+        .engraved-button:disabled {
+            filter: grayscale(0.8);
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #43474e;
+            color: #c4c6cf;
+        }
+        .parchment {
+            background-color: #121316;
+            background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png");
+        }
+        .hidden-section {
+            display: none;
+        }
+        .active-nav {
+            border-bottom: 2px solid #e9c349;
+            color: #e9c349 !important;
+        }
+        .wax-seal {
+            width: 50px;
+            height: 50px;
+            background: #93000a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5), 0 4px 6px rgba(0,0,0,0.3);
+            border: 2px solid #690005;
+        }
+        .action-card-disabled {
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="dark parchment">
+<!-- LOGIN SCREEN (OVERLAY) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background p-6" id="login-screen">
+<div class="absolute inset-0 opacity-20">
+<div class="w-full h-full bg-cover bg-center" data-alt="A dark, cinematic naval scene featuring a fleet of massive wooden warships" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVroWySNRINLZL_PjfewNfLcqQgRpVmJq0gvH9nvu3nryI1w-uoP1bAIAlExqqlwb-px_l7OUVT6W3jMeVi4ILlC_6-FZ6M0M82Cga50P34uKwEGVkmrUtz_g-b0yDcfjU5vTcEVfuvbDk4rFNmbtpOFCIZGvgHUJjwEiLq-fMyjWV2X9jCOIQ8Wc6A1PetCjZvMCTAJ3YUiq1wLXEp1VkIC8h0FHTClQI4H-OYCllUArjUrRuUdVXysn8mhMBwBy8PSZDy7xjfmU')"></div>
+</div>
+<div class="relative w-full max-w-md metal-border bg-surface-container-high p-8 text-center flex flex-col items-center">
+<div class="mb-6">
+<span class="material-symbols-outlined text-secondary text-6xl mb-2">fort</span>
+<h1 class="font-headline-lg text-headline-lg-mobile text-secondary uppercase tracking-tighter italic">STORMS WALKERS</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">غرفة العمليات المركزية</p>
+</div>
+<div class="space-y-6 w-full">
+<div class="relative w-full">
+<input class="w-full bg-surface-dim border-b-2 border-secondary p-3 text-on-surface placeholder:italic outline-none focus:bg-surface-container transition-all" id="username" placeholder="الاسم" type="text"/>
+</div>
+<div class="relative w-full">
+<input class="w-full bg-surface-dim border-b-2 border-secondary p-3 text-on-surface placeholder:italic outline-none focus:bg-surface-container transition-all" id="password" placeholder="كلمة المرور" type="password"/>
+</div>
+<button class="w-full py-4 font-label-md text-label-md uppercase tracking-widest engraved-button block font-bold cursor-pointer" id="login-button" onclick="handleLogin()">
+                دخول القائد
+            </button>
+</div>
+<p class="mt-6 text-xs text-on-tertiary-container">فقط لأعضاء تحالف STORMS WALKERS المعتمدين</p>
+</div>
+</div>
+<!-- MAIN APP WRAPPER (HIDDEN INITIALLY) -->
+<div class="hidden min-h-screen flex flex-col lg:flex-row" id="app-shell">
+<!-- SIDENAV (Web Only) -->
+<aside class="hidden lg:flex flex-col w-[320px] bg-surface-dim border-l-2 border-outline-variant h-screen sticky top-0 z-40">
+<div class="p-8 text-center border-b border-outline-variant">
+<div class="wax-seal mx-auto mb-4">
+<span class="material-symbols-outlined text-secondary-fixed">shield</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-secondary">STORMS WALKERS</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Admiral Status</p>
+</div>
+<nav class="flex-1 py-6 overflow-y-auto">
+<div class="px-4 mb-8">
+<h3 class="text-on-tertiary-container text-[10px] uppercase tracking-widest mb-4 px-4">السجل الحربي</h3>
+<div class="space-y-4 max-h-96 overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-secondary" id="chat-board">
+<!-- Chat entries -->
+<div class="border-r-2 border-secondary-container pr-3 py-1">
+<p class="text-xs font-bold text-secondary">ابراهيم 1704</p>
+<p class="text-sm text-on-surface-variant">أهلاً بكم في غرفة العمليات</p>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2">
+<p class="text-[10px] text-secondary/70 italic mb-1 w-full">تنبيه: هذه الدردشة للتواصل اللحظي فقط ولا يتم حفظ الرسائل</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container text-xs p-2 border-b border-secondary outline-none" id="chat-input" placeholder="..." type="text"/>
+<button class="material-symbols-outlined text-secondary" onclick="sendChat()">send</button>
+</div>
+</div>
+</div>
+</nav>
+<div class="p-6 border-t border-outline-variant bg-surface-container-lowest">
+<button class="w-full py-3 engraved-button flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">history_edu</span>
+                Battle Report
+            </button>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-h-screen">
+<!-- TOP BAR -->
+<header class="bg-surface-container-high shadow-md border-b-2 border-secondary-container sticky top-0 z-50 px-4 md:px-margin py-4 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<span class="lg:hidden material-symbols-outlined text-secondary text-3xl cursor-pointer" onclick="toggleMobileNav()">menu</span>
+<h1 class="font-headline-lg text-2xl md:text-headline-lg-mobile tracking-tighter text-secondary uppercase italic">STORMS WALKERS</h1>
+</div>
+<!-- Responsive Nav Links -->
+<nav class="hidden md:flex items-center gap-8" id="desktop-nav">
+<button class="font-label-md text-label-md text-on-surface-variant active-nav hover:text-secondary transition-colors" id="nav-activity" onclick="showSection('activity')">النشاط والتبرع</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" id="nav-store" onclick="showSection('store')">متجر استبدال النقاط</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors" id="nav-management" onclick="showSection('management')">الإدارة</button>
+</nav>
+<div class="flex items-center gap-4 md:gap-6">
+<div class="hidden sm:flex flex-col items-end">
+<span class="text-[10px] text-on-tertiary-container uppercase">دعم التحالف</span>
+<a class="text-secondary font-bold font-label-md" href="https://wa.me/201147524197">01147524197</a>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary transition-colors">chat</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-secondary transition-colors">support_agent</span>
+</div>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<div class="lg:hidden fixed inset-0 bg-background/95 z-[60] hidden flex-col p-8 transition-all duration-300 transform translate-x-full" id="mobile-nav-drawer">
+<div class="flex justify-end mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl cursor-pointer" onclick="toggleMobileNav()">close</span>
+</div>
+<div class="flex flex-col gap-6 text-center">
+<button class="text-2xl font-headline-sm text-secondary border-b border-secondary/20 pb-4" onclick="showSection('activity'); toggleMobileNav()">النشاط والتبرع</button>
+<button class="text-2xl font-headline-sm text-secondary border-b border-secondary/20 pb-4" onclick="showSection('store'); toggleMobileNav()">متجر استبدال النقاط</button>
+<button class="text-2xl font-headline-sm text-secondary border-b border-secondary/20 pb-4" onclick="showSection('management'); toggleMobileNav()">الإدارة</button>
+<div class="mt-8">
+<p class="text-on-tertiary-container text-xs mb-2">الدعم الفني</p>
+<a class="text-secondary font-bold text-xl" href="https://wa.me/201147524197">01147524197</a>
+</div>
+</div>
+</div>
+<!-- MAIN CANVAS -->
+<main class="flex-1 p-4 md:p-margin lg:px-16 lg:py-12">
+<!-- PERSISTENCE NOTE -->
+<div class="mb-6 bg-tertiary-container/30 border border-tertiary/20 p-4 flex gap-3 items-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<p class="text-xs md:text-sm">يتم تخزين النقاط حاليًا في الذاكرة المؤقتة للمتصفح (LocalStorage) لهذا الجهاز فقط. لمزامنة دائمة عبر الأجهزة، يتطلب الأمر اتصالًا بخادم.</p>
+</div>
+<!-- USER STATUS BAR -->
+<div class="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 metal-border p-6 bg-surface-container-low">
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="w-12 h-12 bg-surface-container-highest border border-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary">person</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs">مرحباً بك، أيها القائد</p>
+<h3 class="font-headline-sm text-secondary truncate max-w-[150px]" id="current-user-display">---</h3>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-6 w-full md:w-auto border-t border-outline-variant/30 pt-4 md:pt-0 md:border-t-0">
+<div class="text-center md:px-6 md:border-r border-outline-variant">
+<p class="text-xs text-on-tertiary-container">نقاط التحالف</p>
+<p class="text-2xl md:text-3xl font-bold text-secondary" id="user-points">0</p>
+</div>
+<div class="text-center">
+<p class="text-xs text-on-tertiary-container">الرتبة</p>
+<p class="text-base md:text-lg font-bold text-on-surface" id="user-rank">عضو</p>
+</div>
+</div>
+</div>
+<!-- SECTION: ACTIVITY & DONATION -->
+<section class="space-y-8 animate-in fade-in duration-500" id="section-activity">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Activity Card -->
+<div class="bg-surface-container-high metal-border p-6 md:p-8 relative overflow-hidden group">
+<div class="absolute -right-10 -top-10 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[100px] md:text-[150px] text-secondary">sailing</span>
+</div>
+<h2 class="font-headline-md text-xl md:text-2xl text-secondary mb-4">النشاط اليومي</h2>
+<p class="text-on-surface-variant text-sm mb-6">أثبت حضورك اليومي في العمليات العسكرية للتحالف.</p>
+<div class="space-y-4">
+<label class="block cursor-pointer">
+<input class="hidden" id="activity-upload" onchange="handleUpload('activity')" type="file"/>
+<div class="w-full py-6 border-2 border-dashed border-secondary/30 flex flex-col items-center gap-2 hover:bg-secondary/5 transition-all" id="activity-dropzone">
+<span class="material-symbols-outlined text-secondary" id="activity-upload-icon">cloud_upload</span>
+<span class="text-sm" id="activity-upload-text">ارفاق صورة النشاط</span>
+</div>
+</label>
+<button class="w-full py-4 bg-secondary text-on-secondary-container font-bold uppercase tracking-widest transition-all engraved-button" disabled="" id="activity-confirm-btn" onclick="confirmAction('activity')">تأكيد النشاط اليومي</button>
+<p class="text-center text-xs text-secondary-fixed-dim">+20 نقطة مكافأة</p>
+</div>
+</div>
+<!-- Donation Card -->
+<div class="bg-surface-container-high metal-border p-6 md:p-8 relative overflow-hidden group">
+<div class="absolute -right-10 -top-10 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[100px] md:text-[150px] text-secondary">rebase_edit</span>
+</div>
+<h2 class="font-headline-md text-xl md:text-2xl text-secondary mb-4">التبرع اليومي</h2>
+<p class="text-on-surface-variant text-sm mb-6">ساهم في تطوير أسطول التحالف لزيادة القوة الجماعية.</p>
+<div class="space-y-4">
+<label class="block cursor-pointer">
+<input class="hidden" id="donation-upload" onchange="handleUpload('donation')" type="file"/>
+<div class="w-full py-6 border-2 border-dashed border-secondary/30 flex flex-col items-center gap-2 hover:bg-secondary/5 transition-all" id="donation-dropzone">
+<span class="material-symbols-outlined text-secondary" id="donation-upload-icon">add_photo_alternate</span>
+<span class="text-sm" id="donation-upload-text">ارفاق صورة التبرع</span>
+</div>
+</label>
+<button class="w-full py-4 bg-secondary text-on-secondary-container font-bold uppercase tracking-widest transition-all engraved-button" disabled="" id="donation-confirm-btn" onclick="confirmAction('donation')">تأكيد التبرع اليومي</button>
+<p class="text-center text-xs text-secondary-fixed-dim">+20 نقطة مكافأة</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: POINTS STORE -->
+<section class="hidden-section space-y-8 animate-in fade-in duration-500" id="section-store">
+<div class="text-center mb-8 md:mb-12">
+<h2 class="font-headline-lg text-3xl md:text-headline-lg text-secondary">ترسانة الاستبدال</h2>
+<p class="text-on-surface-variant italic text-sm md:text-base">استخدم نقاطك للحصول على تعزيزات للأسطول</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+<!-- Item 1 -->
+<div class="bg-surface-container-high metal-border p-6 flex flex-col items-center text-center group">
+<div class="w-24 h-24 md:w-32 md:h-32 mb-6 bg-surface-dim p-4 border border-secondary/20 shadow-inner">
+<div class="w-full h-full bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjOpwz_DQGj2RNV2XvE4vHIm5bLsxLtdufiryxXnvSxHQlq5txaaZpQwUnjdjJDoI5QyyT8yHxK3cW0ViQvBxEkqBoDL07P8j6K-rfUmw0mm_xrl7lueqlSHfMl5OBQWnvpV_xQjDpB3EmRb0QhoQrlmx7yj3nYvzodq9yfql2Ola2jj0lCNK63I4ueg4_y125DGzqcsoZ7wbjkNPIwhKLLvlPmJ1mkMqGtIFVkK7IO5r66WQa9mTYGKSNA8s4dUMQfWryRK2ofvk')"></div>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 text-lg">مغلف 600 ذهب</h3>
+<div class="text-secondary font-bold text-xl md:text-2xl mb-6">140 نقطة</div>
+<button class="w-full py-3 engraved-button font-bold text-sm" onclick="buyItem('مغلف ذهب', 140)">استبدال الآن</button>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-high metal-border p-6 flex flex-col items-center text-center group border-t-4 border-t-primary">
+<div class="w-24 h-24 md:w-32 md:h-32 mb-6 bg-surface-dim p-4 border border-secondary/20 shadow-inner">
+<div class="w-full h-full bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDOLKFzKxix5gml8sPOYuEYEOptyunUrjt2Qtopue9KmW625FLmcwOx_mYAv97hxZYyOMBRzOZZ4QQPjTgPCNZNJ4Bd48c4U-u5VSaR-K4v6bUa9huvL6gwW7VSbAGq_RR0XDzp5qXFJAmhPi819zj3ekebJNDLdqrg5dGnVa3fXfB2OQBLDNs_ojDoxTn82RzRUCuOo7wnfe093S_X8dJKNhPZXk-mK1iRtW0bdAByl6Wlim6TavrXvY0OA4rarjeMDYDwRdMmWrg')"></div>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 text-lg">باقة فضية شهرية</h3>
+<div class="text-secondary font-bold text-xl md:text-2xl mb-6">160 نقطة</div>
+<button class="w-full py-3 engraved-button font-bold text-sm" onclick="buyItem('باقة فضية', 160)">استبدال الآن</button>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-high metal-border p-6 flex flex-col items-center text-center group border-t-4 border-t-secondary">
+<div class="w-24 h-24 md:w-32 md:h-32 mb-6 bg-surface-dim p-4 border border-secondary/20 shadow-inner">
+<div class="w-full h-full bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB9L6d7__jALZ-BTnYiPaR17w4c5rOS61C3YZo6HlWSSlvV4sSpjhTWVDnLfboJbQEKJ0Ovz7sZ7V6vGr4C9f_o_8gFYw1tYSdhXAJFFphE9SBhrmN_R3oGpLEpsE2uY-exUSO72N3PmrTLYo5VYah5zP0VpOFvkmoLw_sYhDBFur0LObjBoeFEaX1yjW_KFnNIVMGR5-VA3Eq7K1h4K53IPECDYDH4dqOoOIbL-Iop5HyBnCKuPSiWITXvBUDMMz4Xc63VIl2Mf4g')"></div>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 text-lg">باقة 4999 ذهب</h3>
+<div class="text-secondary font-bold text-xl md:text-2xl mb-6">340 نقطة</div>
+<button class="w-full py-3 engraved-button font-bold text-sm" onclick="buyItem('باقة ذهبية كبرى', 340)">استبدال الآن</button>
+</div>
+</div>
+</section>
+<!-- SECTION: MANAGEMENT (ADMIN ONLY) -->
+<section class="hidden-section space-y-8 animate-in fade-in duration-500" id="section-management">
+<div class="bg-surface-container-high metal-border p-6 md:p-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<h2 class="font-headline-md text-xl md:text-2xl text-secondary">إدارة أسطول STORMS WALKERS</h2>
+<span class="bg-error/20 text-error px-4 py-1 text-xs font-bold uppercase tracking-widest border border-error/40">Admin Access Only</span>
+</div>
+<div class="overflow-x-auto -mx-6 md:mx-0">
+<table class="w-full text-right min-w-[500px]">
+<thead class="border-b border-outline-variant">
+<tr>
+<th class="py-4 px-4 text-on-tertiary-container font-label-md">القائد</th>
+<th class="py-4 px-4 text-on-tertiary-container font-label-md">الرصيد</th>
+<th class="py-4 px-4 text-on-tertiary-container font-label-md">تعديل النقاط</th>
+<th class="py-4 px-4 text-on-tertiary-container font-label-md">سجل النشاط</th>
+</tr>
+</thead>
+<tbody id="member-list">
+<!-- Rendered via JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="bg-surface-container-lowest py-12 border-t border-outline-variant text-center px-4 md:px-margin">
+<div class="flex flex-col items-center gap-4">
+<div class="wax-seal">
+<span class="material-symbols-outlined text-secondary-fixed">anchor</span>
+</div>
+<h2 class="font-headline-sm text-secondary">STORMS WALKERS</h2>
+<p class="font-body-md text-on-tertiary-container max-w-md text-sm">جميع الحقوق محفوظة لابراهيم العربي 2026 هدية لاجمل تحالف وعائلة</p>
+<div class="flex flex-wrap justify-center gap-4 md:gap-6 mt-4">
+<a class="text-[10px] md:text-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">الدعم الفني</a>
+<a class="text-[10px] md:text-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">قوانين التحالف</a>
+<a class="text-[10px] md:text-xs text-on-surface-variant hover:text-secondary transition-colors" href="#">الشروط والأحكام</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<!-- NOTIFICATION SYSTEM -->
+<div class="fixed bottom-10 left-10 z-[200] translate-x-[-200%] transition-transform duration-300" id="toast">
+<div class="metal-border bg-surface-container-high px-6 md:px-8 py-4 flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" id="toast-icon">notifications</span>
+<p class="text-xs md:text-sm font-bold text-on-surface" id="toast-message"></p>
+</div>
+</div>
+<script>
+    // Mock Data and Credentials
+    const membersList = [
+        "نايس 1918", "اروي 1918", "حور 1918", "ريناد 1918", "هيما 1918", 
+        "راشد 1918", "نوفين 1918", "روز 1918", "جيجي 1918", "لوكاس 1918", "احمد"
+    ];
+    const managers = ["ابراهيم 1704", "كابتين 1704"];
+    const credentials = { "احمد": "1515" };
+    
+    let currentUser = null;
+    let database = {};
+
+    // Load from LocalStorage or initialize
+    function initDatabase() {
+        const storedData = localStorage.getItem('storms_walkers_db');
+        if (storedData) {
+            database = JSON.parse(storedData);
+        } else {
+            [...membersList, ...managers].forEach(m => {
+                database[m] = {
+                    points: 0,
+                    role: managers.includes(m) ? 'مدير' : 'عضو'
+                };
+            });
+            saveDatabase();
+        }
+    }
+
+    function saveDatabase() {
+        localStorage.setItem('storms_walkers_db', JSON.stringify(database));
+    }
+
+    // App Logic
+    function handleLogin() {
+        const usernameInput = document.getElementById('username').value.trim();
+        const passwordInput = document.getElementById('password').value.trim();
+
+        if (usernameInput === "") {
+            alert('يرجى إدخال الاسم');
+            return;
+        }
+
+        if ([...membersList, ...managers].includes(usernameInput)) {
+            if (credentials[usernameInput]) {
+                if (credentials[usernameInput] === passwordInput) {
+                    performLogin(usernameInput);
+                } else {
+                    alert('كلمة المرور غير صحيحة');
+                }
+            } else {
+                performLogin(usernameInput);
+            }
+        } else {
+            alert('الاسم غير مدرج في قوائم التحالف المعتمدة');
+        }
+    }
+
+    function performLogin(username) {
+        currentUser = username;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        
+        document.getElementById('current-user-display').innerText = currentUser;
+        document.getElementById('user-points').innerText = database[currentUser].points;
+        document.getElementById('user-rank').innerText = database[currentUser].role;
+        
+        showToast(`أهلاً بك يا ${currentUser}`, 'military_tech');
+        initAdminPanel();
+    }
+
+    function toggleMobileNav() {
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const isOpen = drawer.classList.contains('hidden');
+        if (isOpen) {
+            drawer.classList.remove('hidden');
+            setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+        } else {
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => drawer.classList.add('hidden'), 300);
+        }
+    }
+
+    function showSection(sectionId) {
+        if (sectionId === 'management' && database[currentUser].role !== 'مدير') {
+            alert('لا يمكنك الاطلاع علي هذا القسم');
+            return;
+        }
+
+        document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden-section'));
+        document.getElementById(`section-${sectionId}`).classList.remove('hidden-section');
+        
+        document.querySelectorAll('header nav button').forEach(b => b.classList.remove('active-nav'));
+        const navBtn = document.getElementById(`nav-${sectionId}`);
+        if (navBtn) navBtn.classList.add('active-nav');
+    }
+
+    function handleUpload(type) {
+        const input = document.getElementById(`${type}-upload`);
+        const confirmBtn = document.getElementById(`${type}-confirm-btn`);
+        const dropzone = document.getElementById(`${type}-dropzone`);
+        const icon = document.getElementById(`${type}-upload-icon`);
+        const text = document.getElementById(`${type}-upload-text`);
+
+        if (input.files && input.files[0]) {
+            confirmBtn.disabled = false;
+            dropzone.classList.add('bg-secondary/10', 'border-secondary');
+            icon.innerText = 'check_circle';
+            text.innerText = 'تم إرفاق الصورة';
+            showToast('تم رفع الصورة بنجاح، يمكنك الآن التأكيد', 'image');
+        }
+    }
+
+    function confirmAction(type) {
+        database[currentUser].points += 20;
+        document.getElementById('user-points').innerText = database[currentUser].points;
+        saveDatabase();
+        
+        // Reset the UI state
+        const confirmBtn = document.getElementById(`${type}-confirm-btn`);
+        const icon = document.getElementById(`${type}-upload-icon`);
+        const text = document.getElementById(`${type}-upload-text`);
+        const dropzone = document.getElementById(`${type}-dropzone`);
+        const input = document.getElementById(`${type}-upload`);
+        
+        confirmBtn.disabled = true;
+        input.value = "";
+        dropzone.classList.remove('bg-secondary/10', 'border-secondary');
+        icon.innerText = type === 'activity' ? 'cloud_upload' : 'add_photo_alternate';
+        text.innerText = type === 'activity' ? 'ارفاق صورة النشاط' : 'ارفاق صورة التبرع';
+
+        showToast('تم إضافة 20 نقطة إلى رصيدك', 'stars');
+        initAdminPanel();
+    }
+
+    function buyItem(name, cost) {
+        if (database[currentUser].points >= cost) {
+            database[currentUser].points -= cost;
+            document.getElementById('user-points').innerText = database[currentUser].points;
+            saveDatabase();
+            showToast(`تم شراء ${name} بنجاح`, 'shopping_cart');
+            initAdminPanel();
+        } else {
+            showToast('نقاطك غير كافية لهذه العملية', 'error');
+        }
+    }
+
+    function initAdminPanel() {
+        const list = document.getElementById('member-list');
+        if (!list) return;
+        list.innerHTML = '';
+        
+        Object.entries(database).forEach(([name, data]) => {
+            const row = document.createElement('tr');
+            row.className = "border-b border-outline-variant/30 hover:bg-surface-container transition-colors";
+            row.innerHTML = `
+                <td class="py-4 px-4 font-bold text-sm md:text-base">${name}</td>
+                <td class="py-4 px-4 text-secondary font-bold text-sm md:text-base">${data.points}</td>
+                <td class="py-4 px-4">
+                    <div class="flex gap-2">
+                        <button onclick="updatePoints('${name}', 10)" class="w-8 h-8 flex items-center justify-center bg-surface-container-highest border border-secondary text-secondary hover:bg-secondary/10">+</button>
+                        <button onclick="updatePoints('${name}', -10)" class="w-8 h-8 flex items-center justify-center bg-surface-container-highest border border-error text-error hover:bg-error/10">-</button>
+                    </div>
+                </td>
+                <td class="py-4 px-4 text-[10px] md:text-xs text-on-tertiary-container italic">نشط</td>
+            `;
+            list.appendChild(row);
+        });
+    }
+
+    function updatePoints(name, amount) {
+        database[name].points = Math.max(0, database[name].points + amount);
+        if (name === currentUser) {
+            document.getElementById('user-points').innerText = database[name].points;
+        }
+        saveDatabase();
+        initAdminPanel();
+        showToast(`تم تعديل نقاط ${name}`, 'edit');
+    }
+
+    function showToast(msg, icon) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').innerText = msg;
+        document.getElementById('toast-icon').innerText = icon;
+        toast.style.transform = 'translateX(0)';
+        setTimeout(() => {
+            toast.style.transform = 'translateX(-200%)';
+        }, 3000);
+    }
+
+    function sendChat() {
+        const input = document.getElementById('chat-input');
+        if (input.value.trim() === '') return;
+        
+        const board = document.getElementById('chat-board');
+        const entry = document.createElement('div');
+        entry.className = "border-r-2 border-secondary-container pr-3 py-1 animate-in slide-in-from-right";
+        entry.innerHTML = `
+            <p class="text-[10px] font-bold text-secondary">${currentUser}</p>
+            <p class="text-xs text-on-surface-variant">${input.value}</p>
+        `;
+        board.appendChild(entry);
+        board.scrollTop = board.scrollHeight;
+        input.value = '';
+    }
+
+    // Initialize the DB on load
+    initDatabase();
+</script>
+</body></html>
